@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% if student %}
+    {% set heading = "Edit Student" %}
+{% else %}
+    {% set heading = "Register New Student" %}
+{% endif %}
+
+{% block title %}{{ heading }} | StudentHub{% endblock %}
+{% block page_heading %}{{ heading }}{% endblock %}
+
+{% block content %}
+
+<div class="form-wrapper">
+
+    <div class="form-heading">
+        <div class="form-icon">♙</div>
+        <div>
+            <h1>{{ heading }}</h1>
+            <p>Enter the student's details below.</p>
+        </div>
+    </div>
+
+    <form
+        method="POST"
+        action="{% if student %}{{ url_for('edit_student', id=student['id']) }}{% else %}{{ url_for('add_student') }}{% endif %}"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Student ID *</label>
+                <input
+                    type="text"
+                    name="student_id"
+                    placeholder="Example: STU001"
+                    value="{{ student['student_id'] if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter full name"
+                    value="{{ student['name'] if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="student@example.com"
+                    value="{{ student['email'] if student else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    value="{{ student['phone'] if student else '' }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Course *</label>
+                <select name="course" required>
+                    <option value="">Select Course</option>
+
+                    {% for course in [
+                        "BCA", "BBA", "B.Com", "B.Sc",
+                        "BA", "MCA", "MBA", "M.Sc",
+                        "Other"
+                    ] %}
+                    <option
+                        value="{{ course }}"
+                        {% if student and student['course'] == course %}selected{% endif %}
+                    >
+                        {{ course }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Department *</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+
+                    {% for department in [
+                        "Computer Science",
+                        "Commerce",
+                        "Management",
+                        "Mathematics",
+                        "Science",
+                        "Humanities",
+                        "Other"
+                    ] %}
+                    <option
+                        value="{{ department }}"
+                        {% if student and student['department'] == department %}selected{% endif %}
+                    >
+                        {{ department }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+        </div>
+
+        <p class="required-note">* Required fields</p>
+
+        <div class="form-actions">
+            <a href="{{ url_for('home') }}" class="cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-button">
+                {% if student %}Update Student{% else %}Save Student{% endif %}
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
